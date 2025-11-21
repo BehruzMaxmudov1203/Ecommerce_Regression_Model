@@ -1,45 +1,45 @@
 <!-- Banner -->
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=0ABDE3&center=true&vCenter=true&width=800&lines=📊+Ecommerce+Customers+Linear+Regression;🐍+Python+va+Pandas+kutubxonasi+asosida;💡+MAE,+MSE,+RMSE+va+Q-Q+plot!" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=0ABDE3&center=true&vCenter=true&width=800&lines=📊+Ecommerce+Customers+Linear+Regression;🐍+Python+and+Pandas+based;💡+MAE,+MSE,+RMSE+and+Q-Q+Plot!" alt="Typing SVG" />
 </p>
 
 ---
 
-## 🚀 Kurs haqida
-Ushbu repository **Ecommerce Customers** datasetida Linear Regression modeli yordamida **yillik xarajatlarni (Yearly Amount Spent) prognozlash** bo‘yicha darslar, misollar va amaliy mashg‘ulotlarni o‘z ichiga oladi.  
+## 🚀 About the Project
+This repository contains lessons, examples, and practical exercises for performing **Linear Regression analysis** on the **Ecommerce Customers** dataset to predict **Yearly Amount Spent**.
 
 ---
 
-## 🧩 Dataset ustunlari
+## 🧩 Dataset Columns
 
-| Ustun nomi                | Tavsif                                                     |
-|----------------------------|------------------------------------------------------------|
-| Email                     | Mijozning elektron pochta manzili                         |
-| Address                   | Mijoz manzili                                             |
-| Avatar                    | Rangli identifikator                                      |
-| Avg. Session Length       | O‘rtacha sessiya davomiyligi (daqiqa)                     |
-| Time on App               | Mobil ilovada o‘tgan vaqt (daqiqa)                        |
-| Time on Website           | Veb-saytda o‘tgan vaqt (daqiqa)                           |
-| Length of Membership      | Azo bo‘lgan yillari                                        |
-| Yearly Amount Spent       | Yillik sarflangan summa ($)                                |
-
----
-
-## 🧠 Maqsad
-Linear Regression modeli yordamida mijozlarning **yillik xarajatlarini prognoz qilish** va modelning aniqligini MAE, MSE, RMSE orqali baholash.
+| Column Name               | Description                                           |
+|----------------------------|------------------------------------------------------|
+| Email                     | Customer email address                                |
+| Address                   | Customer address                                     |
+| Avatar                    | Color identifier                                     |
+| Avg. Session Length       | Average session length (minutes)                     |
+| Time on App               | Time spent on mobile app (minutes)                  |
+| Time on Website           | Time spent on website (minutes)                     |
+| Length of Membership      | Membership duration (years)                          |
+| Yearly Amount Spent       | Yearly amount spent ($)                               |
 
 ---
 
-## ⚙️ Analiz va Vizualizatsiya
-- `Time on Website` va `Yearly Amount Spent` orasidagi bog‘lanishni tahlil qilish (scatterplot, jointplot)  
-- `Time on App` va `Yearly Amount Spent` bog‘lanishi  
-- `Length of Membership` va `Yearly Amount Spent` regression chizig‘i  
-- Pairplot orqali barcha ustunlar orasidagi munosabatlar  
-- Residual (xato) taqsimoti va Q-Q plot orqali normal taqsimotni tekshirish  
+## 🧠 Goal
+The goal is to use **Linear Regression** to predict customers' **Yearly Amount Spent** and evaluate the model's performance using **MAE, MSE, and RMSE**.
 
 ---
 
-## 🛠 Foydalanilgan texnologiyalar
+## ⚙️ Analysis & Visualization
+- Analyze relationship between `Time on Website` and `Yearly Amount Spent` (scatterplots & jointplots)  
+- Analyze relationship between `Time on App` and `Yearly Amount Spent`  
+- Regression line: `Length of Membership` vs `Yearly Amount Spent`  
+- Pairplot of all features to see relationships  
+- Residuals histogram and Q-Q plot to check normality  
+
+---
+
+## 🛠 Technologies Used
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-CC2927?style=for-the-badge&logo=matplotlib&logoColor=white)
@@ -48,15 +48,15 @@ Linear Regression modeli yordamida mijozlarning **yillik xarajatlarini prognoz q
 
 ---
 
-## 👨‍💻 Muallif
+## 👨‍💻 Author
 **Behruz Maxmudov**  
-📍 O‘zbekiston  
+📍 Uzbekistan  
 📧 [behruzmaxmudov263@gmail.com](mailto:behruzmaxmudov263@gmail.com)  
-🐙 [GitHub Profilim](https://github.com/BehruzMaxmudov1203)
+🐙 [GitHub Profile](https://github.com/BehruzMaxmudov1203)
 
 ---
 
-## 📈 GitHub Statistika
+## 📈 GitHub Stats
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=BehruzMaxmudov1203&show_icons=true&theme=tokyonight" alt="GitHub stats" />
@@ -69,4 +69,4 @@ Linear Regression modeli yordamida mijozlarning **yillik xarajatlarini prognoz q
 
 ---
 
-<p align="center">⭐️ <b>Behruz Maxmudov</b> tomonidan yaratilgan — Ecommerce Customers Linear Regression Analysis</p>
+<p align="center">⭐️ Created by <b>Behruz Maxmudov</b> — Ecommerce Customers Linear Regression Analysis</p>
