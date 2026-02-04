@@ -70,3 +70,5 @@ The goal is to use **Linear Regression** to predict customers' **Yearly Amount S
 ---
 
 <p align="center">⭐️ Created by <b>Behruz Maxmudov</b> — Ecommerce Customers Linear Regression Analysis</p>
+
+.
