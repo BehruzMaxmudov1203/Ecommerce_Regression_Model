@@ -1,10 +1,35 @@
+# Local environments and credentials
 .venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Python, notebooks, and local tooling
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 .DS_Store
 
+# Private inputs and archived files
 /data/*
 !/data/README.md
+/Untitled15 (2).ipynb
 /notebooks/legacy/
+/private/
+/backups/
+/Ecommerce_Regression_Model-stage1-original-backup/
+
+# Generated models
 /models/
+*.joblib
+*.pkl
+*.pickle

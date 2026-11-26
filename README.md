@@ -15,7 +15,7 @@ The local `data/Ecommerce Customers` file is a CSV with 500 rows and eight colum
 
 The target is `Yearly Amount Spent`. Its monetary unit and currency are unverified. `Email` and `Address` are personal-looking identifiers with no role in this prediction task. `Avatar` has 138 color labels, a maximum of seven observations per label, and no documented link to spending or measurement process that justifies encoding it here.
 
-The original data creator, collection method, redistribution rights, and whether this exact file was generated synthetically remain unverified. Use a local copy you are authorized to access. The ignore rules cover local inputs and the archived notebook. The original GitHub repository already tracks a copy of the CSV and legacy notebook with personal-looking identifiers. See the [audit](reports/stage1-audit.md) for provenance evidence and the input checksum.
+The original data creator, collection method, redistribution rights, and whether this exact file was generated synthetically remain unverified. Use a local copy you are authorized to access. Git ignores the raw input and the archived notebook. Older Git commits still contain both files. See the [audit](reports/stage1-audit.md) for provenance evidence and the input checksum.
 
 ## Setup and reproduction
 
