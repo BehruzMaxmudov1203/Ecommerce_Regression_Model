@@ -15,7 +15,7 @@ The local `data/Ecommerce Customers` file is a CSV with 500 rows and eight colum
 
 The target is `Yearly Amount Spent`. Its monetary unit and currency are unverified. `Email` and `Address` are personal-looking identifiers with no role in this prediction task. `Avatar` has 138 color labels, a maximum of seven observations per label, and no documented link to spending or measurement process that justifies encoding it here.
 
-The original data creator, collection method, redistribution rights, and whether this exact file was generated synthetically remain unverified. Use a local copy you are authorized to access. Git ignores the raw input and the archived notebook. Older Git commits still contain both files. See the [audit](reports/stage1-audit.md) for provenance evidence and the input checksum.
+The original data creator, collection method, redistribution rights, and whether this exact file was generated synthetically remain unverified. Use a local copy you are authorized to access. Git ignores the raw input and the archived notebook. Both were removed from the published history reachable through `main`. See the provenance evidence and input checksum in the [Stage 1 audit](reports/stage1-audit.md).
 
 ## Setup and reproduction
 
@@ -43,7 +43,7 @@ cmp models/selected_pipeline.joblib "$repro_dir/selected_pipeline.joblib"
 
 The generated model is ignored by Git. Recreate it with the pinned dependencies and load the artifact made by your own run. Exact file hashes can vary across environments with different numerical libraries, dependencies, or fonts.
 
-## Methodology and results
+## Stage 1 benchmark methodology and results
 
 A shuffled 80/20 split with seed `2026` assigns 400 rows to development and 100 to the holdout. The four fixed candidates share five shuffled development folds with seed `1729`. Ridge uses fold-local standardization and `alpha=1.0`. The forest uses 200 trees, a minimum of two observations per leaf, and seed `31415`. Cross-validation fits each pipeline from scratch per fold. The lowest mean CV RMSE determines the winner, with candidate order used for exact ties. The winner and mean dummy are fit on all 400 development rows and evaluated once each on the holdout.
 
@@ -65,13 +65,27 @@ MAE is the mean absolute error in the target’s recorded scale. MSE averages sq
 
 The original notebook saved MAE **8.4261**, MSE **103.9155**, and RMSE **10.1939** using a 70/30 split with seed `42`. These are historical saved outputs. The new benchmark uses a different split and comparisons between the two sets of numbers do not measure improvement.
 
-## Residual diagnostics
+## Stage 1 residual diagnostics
 
 ![Holdout actual versus predicted, residuals versus predicted, residual histogram, and normal Q–Q plot](reports/benchmark/diagnostics.png)
 
 The holdout median absolute error was 6.14 and its 90th percentile was 17.18. Residuals (actual minus predicted) averaged −0.93, indicating slight overprediction on this split. There was no strong curvature or widening in the residual scatter. The highest prediction quartile averaged −3.15 residual, and residual standard deviations across quartiles ranged from 9.48 to 10.56. The Q–Q plot roughly follows the normal reference with deviations around the center and at the lower extreme. This provides a visual check on shape only.
 
 The development Koenker–Breusch–Pagan test gave `p=0.235`. Cook’s distance flagged 23 observations at the exploratory `4/n` threshold. Removing the largest-Cook’s-distance observation for a development-only sensitivity check shifted fitted predictions by at most 0.90. See the [audit](reports/stage1-audit.md#residual-diagnostics) for details.
+
+## Stage 2 robustness audit
+
+On the frozen 100-row holdout, 95% paired bootstrap intervals were **[7.067594, 9.384611]** for MAE, **[8.700468, 11.443004]** for RMSE, and **[0.977917, 0.990081]** for R². They describe resampling uncertainty for the frozen predictions within this holdout.
+
+On the 400 development rows, Linear Regression and Ridge had nearly identical scores across repeated cross-validation. Membership, app time, and session length had positive slopes in all five original folds for both models. The smaller website-time slope changed sign. A separate OLS split-conformal model calibrated on development rows produced nominal 90% prediction intervals with **83/100** empirical holdout coverage and average width **27.093427** in the target’s recorded units. The sample cannot establish reliable real-world coverage. [Stage 2 methods and results](reports/stage2-robustness.md) · [Full-precision results](reports/stage2/robustness.json)
+
+Run the audit with the authorized CSV, the pinned environment, and the checksum-matching local Stage 1 model.
+
+```sh
+python -m src.robustness
+```
+
+If you need to recreate the local model, run the Stage 1 benchmark into a scratch directory as shown above, then pass `--model "$repro_dir/selected_pipeline.joblib"`. The audit requires the exact frozen model checksum. See the report for the two-process reproducibility commands.
 
 ## Inference
 
